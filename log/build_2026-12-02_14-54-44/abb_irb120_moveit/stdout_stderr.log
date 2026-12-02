@@ -1,0 +1,37 @@
+running egg_info
+creating ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info
+writing ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/PKG-INFO
+writing dependency_links to ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/dependency_links.txt
+writing entry points to ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/entry_points.txt
+writing requirements to ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/requires.txt
+writing top-level names to ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/top_level.txt
+writing manifest file '../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/SOURCES.txt'
+reading manifest file '../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/SOURCES.txt'
+writing manifest file '../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build
+creating /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build/lib
+creating /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build/lib/abb_irb120_moveit
+copying abb_irb120_moveit/robot_controller.py -> /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build/lib/abb_irb120_moveit
+copying abb_irb120_moveit/__init__.py -> /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build/lib/abb_irb120_moveit
+running install
+running install_lib
+creating /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages/abb_irb120_moveit
+copying /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build/lib/abb_irb120_moveit/robot_controller.py -> /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages/abb_irb120_moveit
+copying /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build/lib/abb_irb120_moveit/__init__.py -> /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages/abb_irb120_moveit
+byte-compiling /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages/abb_irb120_moveit/robot_controller.py to robot_controller.cpython-310.pyc
+byte-compiling /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages/abb_irb120_moveit/__init__.py to __init__.cpython-310.pyc
+running install_data
+creating /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/ament_index
+creating /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/ament_index/resource_index
+creating /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/ament_index/resource_index/packages
+copying resource/abb_irb120_moveit -> /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/ament_index/resource_index/packages
+copying package.xml -> /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/abb_irb120_moveit
+creating /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/abb_irb120_moveit/launch
+copying launch/gazebo.launch.py -> /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/abb_irb120_moveit/launch
+running install_egg_info
+Copying ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info to /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages/abb_irb120_moveit-0.0.0-py3.10.egg-info
+running install_scripts
+Installing robot_controller script to /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/abb_irb120_moveit
+writing list of installed files to '/home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/install.log'

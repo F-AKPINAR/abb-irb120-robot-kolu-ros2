@@ -1,0 +1,39 @@
+[0.477s] Invoking command in '/home/faruk/abb_irb120_ros2/abb_irb120_moveit': PYTHONPATH=/home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/abb_irb120_moveit build --build-base /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build install --record /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/install.log --install-scripts $base/lib/abb_irb120_moveit --single-version-externally-managed install_data
+[0.654s] running egg_info
+[0.655s] creating ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info
+[0.655s] writing ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/PKG-INFO
+[0.655s] writing dependency_links to ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/dependency_links.txt
+[0.655s] writing entry points to ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/entry_points.txt
+[0.655s] writing requirements to ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/requires.txt
+[0.655s] writing top-level names to ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/top_level.txt
+[0.655s] writing manifest file '../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/SOURCES.txt'
+[0.656s] reading manifest file '../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/SOURCES.txt'
+[0.657s] writing manifest file '../build/abb_irb120_moveit/abb_irb120_moveit.egg-info/SOURCES.txt'
+[0.657s] running build
+[0.657s] running build_py
+[0.657s] creating /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build
+[0.657s] creating /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build/lib
+[0.657s] creating /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build/lib/abb_irb120_moveit
+[0.657s] copying abb_irb120_moveit/robot_controller.py -> /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build/lib/abb_irb120_moveit
+[0.657s] copying abb_irb120_moveit/__init__.py -> /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build/lib/abb_irb120_moveit
+[0.658s] running install
+[0.659s] running install_lib
+[0.659s] creating /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages/abb_irb120_moveit
+[0.659s] copying /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build/lib/abb_irb120_moveit/robot_controller.py -> /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages/abb_irb120_moveit
+[0.659s] copying /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build/lib/abb_irb120_moveit/__init__.py -> /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages/abb_irb120_moveit
+[0.660s] byte-compiling /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages/abb_irb120_moveit/robot_controller.py to robot_controller.cpython-310.pyc
+[0.660s] byte-compiling /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages/abb_irb120_moveit/__init__.py to __init__.cpython-310.pyc
+[0.660s] running install_data
+[0.660s] creating /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/ament_index
+[0.660s] creating /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/ament_index/resource_index
+[0.661s] creating /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/ament_index/resource_index/packages
+[0.661s] copying resource/abb_irb120_moveit -> /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/ament_index/resource_index/packages
+[0.661s] copying package.xml -> /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/abb_irb120_moveit
+[0.661s] creating /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/abb_irb120_moveit/launch
+[0.661s] copying launch/gazebo.launch.py -> /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/share/abb_irb120_moveit/launch
+[0.661s] running install_egg_info
+[0.662s] Copying ../build/abb_irb120_moveit/abb_irb120_moveit.egg-info to /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages/abb_irb120_moveit-0.0.0-py3.10.egg-info
+[0.663s] running install_scripts
+[0.677s] Installing robot_controller script to /home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/abb_irb120_moveit
+[0.677s] writing list of installed files to '/home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/install.log'
+[0.695s] Invoked command in '/home/faruk/abb_irb120_ros2/abb_irb120_moveit' returned '0': PYTHONPATH=/home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/faruk/abb_irb120_ros2/install/abb_irb120_moveit/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/abb_irb120_moveit build --build-base /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/build install --record /home/faruk/abb_irb120_ros2/build/abb_irb120_moveit/install.log --install-scripts $base/lib/abb_irb120_moveit --single-version-externally-managed install_data

@@ -1,0 +1,222 @@
+<?xml version="1.0"?>
+<!-- ABB IRB 120 Robot Kolu - ROS 2 URDF Model -->
+<robot name="abb_irb120">
+
+  <!-- ===== BASE LINK (Tabanı) ===== -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.3 0.3 0.1"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+      <origin xyz="0 0 0.05"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.3 0.3 0.1"/>
+      </geometry>
+      <origin xyz="0 0 0.05"/>
+    </collision>
+    <inertial>
+      <mass value="10"/>
+      <inertia ixx="0.1" ixy="0.0" ixz="0.0" iyy="0.1" iyz="0.0" izz="0.1"/>
+    </inertial>
+  </link>
+
+  <!-- ===== JOINT 1 (Taban Rotasyonu) ===== -->
+  <!-- Nedir? Robot'un kendi ekseni etrafında 360° dönerken -->
+  <!-- Type: Revolute (Dönüş hareketi) -->
+  <joint name="joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link_1"/>
+    <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>  <!-- Z ekseni etrafında dönüş -->
+    <limit lower="-3.14159" upper="3.14159" effort="150" velocity="1.5708"/>  <!-- ±180° -->
+  </joint>
+
+  <!-- ===== LINK 1 (İlk Kolun Üst Bölümü) ===== -->
+  <link name="link_1">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.3"/>
+      </geometry>
+      <material name="orange">
+        <color rgba="1.0 0.6 0.0 1.0"/>
+      </material>
+      <origin xyz="0 0 0.15" rpy="0 1.5708 0"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.05" length="0.3"/>
+      </geometry>
+      <origin xyz="0 0 0.15" rpy="0 1.5708 0"/>
+    </collision>
+    <inertial>
+      <mass value="5"/>
+      <inertia ixx="0.05" ixy="0.0" ixz="0.0" iyy="0.05" iyz="0.0" izz="0.05"/>
+    </inertial>
+  </link>
+
+  <!-- ===== JOINT 2 (Omuz Hareketi) ===== -->
+  <!-- Nedir? Kolun yukarı/aşağı hareketi -->
+  <joint name="joint_2" type="revolute">
+    <parent link="link_1"/>
+    <child link="link_2"/>
+    <origin xyz="0 0.3 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>  <!-- Y ekseni etrafında dönüş -->
+    <limit lower="-1.5708" upper="1.5708" effort="150" velocity="1.5708"/>  <!-- ±90° -->
+  </joint>
+
+  <!-- ===== LINK 2 (Üst Kol) ===== -->
+  <link name="link_2">
+    <visual>
+      <geometry>
+        <cylinder radius="0.04" length="0.35"/>
+      </geometry>
+      <material name="orange">
+        <color rgba="1.0 0.6 0.0 1.0"/>
+      </material>
+      <origin xyz="0 0 0.175" rpy="0 1.5708 0"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.04" length="0.35"/>
+      </geometry>
+      <origin xyz="0 0 0.175" rpy="0 1.5708 0"/>
+    </collision>
+    <inertial>
+      <mass value="4"/>
+      <inertia ixx="0.04" ixy="0.0" ixz="0.0" iyy="0.04" iyz="0.0" izz="0.04"/>
+    </inertial>
+  </link>
+
+  <!-- ===== JOINT 3 (Dirsek Hareketi) ===== -->
+  <!-- Nedir? Dirsek bükme hareketi -->
+  <joint name="joint_3" type="revolute">
+    <parent link="link_2"/>
+    <child link="link_3"/>
+    <origin xyz="0 0.35 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>  <!-- Y ekseni etrafında dönüş -->
+    <limit lower="-2.0944" upper="2.0944" effort="150" velocity="1.5708"/>  <!-- ±120° -->
+  </joint>
+
+  <!-- ===== LINK 3 (Alt Kol) ===== -->
+  <link name="link_3">
+    <visual>
+      <geometry>
+        <cylinder radius="0.035" length="0.3"/>
+      </geometry>
+      <material name="orange">
+        <color rgba="1.0 0.6 0.0 1.0"/>
+      </material>
+      <origin xyz="0 0 0.15" rpy="0 1.5708 0"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.035" length="0.3"/>
+      </geometry>
+      <origin xyz="0 0 0.15" rpy="0 1.5708 0"/>
+    </collision>
+    <inertial>
+      <mass value="3"/>
+      <inertia ixx="0.03" ixy="0.0" ixz="0.0" iyy="0.03" iyz="0.0" izz="0.03"/>
+    </inertial>
+  </link>
+
+  <!-- ===== JOINT 4 (El Bilezik Dönüşü) ===== -->
+  <!-- Nedir? El bilek'in X ekseni etrafında dönüşü (yaw) -->
+  <joint name="joint_4" type="revolute">
+    <parent link="link_3"/>
+    <child link="link_4"/>
+    <origin xyz="0 0.3 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>  <!-- X ekseni etrafında dönüş -->
+    <limit lower="-3.14159" upper="3.14159" effort="50" velocity="2.0944"/>  <!-- ±180° -->
+  </joint>
+
+  <!-- ===== LINK 4 (Bilek Adaptörü) ===== -->
+  <link name="link_4">
+    <visual>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1"/>
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+    </inertial>
+  </link>
+
+  <!-- ===== JOINT 5 (El Bilek Pitch) ===== -->
+  <!-- Nedir? El bilek'in Y ekseni etrafında dönüşü (pitch) -->
+  <joint name="joint_5" type="revolute">
+    <parent link="link_4"/>
+    <child link="link_5"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>  <!-- Y ekseni etrafında dönüş -->
+    <limit lower="-1.9199" upper="1.9199" effort="50" velocity="2.0944"/>  <!-- ±110° -->
+  </joint>
+
+  <!-- ===== LINK 5 (Bilek Adaptörü 2) ===== -->
+  <link name="link_5">
+    <visual>
+      <geometry>
+        <sphere radius="0.025"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.025"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.005" ixy="0.0" ixz="0.0" iyy="0.005" iyz="0.0" izz="0.005"/>
+    </inertial>
+  </link>
+
+  <!-- ===== JOINT 6 (El Rotasyonu) ===== -->
+  <!-- Nedir? Tool'un (gripper/end effector) dönüşü -->
+  <joint name="joint_6" type="revolute">
+    <parent link="link_5"/>
+    <child link="tool_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>  <!-- Z ekseni etrafında dönüş -->
+    <limit lower="-3.14159" upper="3.14159" effort="20" velocity="3.1416"/>  <!-- ±180° -->
+  </joint>
+
+  <!-- ===== TOOL LINK (End Effector - Gripper'ın takıldığı yer) ===== -->
+  <!-- Nedir? Gripper veya diğer tools'un takılacağı noktası -->
+  <link name="tool_link">
+    <visual>
+      <geometry>
+        <box size="0.05 0.05 0.1"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.0 0.0 1.0 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.05 0.05 0.1"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+    </inertial>
+  </link>
+
+</robot>

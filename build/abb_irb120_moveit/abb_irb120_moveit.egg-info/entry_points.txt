@@ -1,0 +1,3 @@
+[console_scripts]
+robot_controller = abb_irb120_moveit.robot_controller:main
+
