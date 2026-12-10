@@ -1,141 +1,136 @@
-# 🎓 ABB IRB 120 Robotik Kol - ROS 2 Öğrenme Rehberi
+# ABB IRB 120 Robot Kolu · ROS 2 Öğrenme Rehberi
 
-## **Hocaya Sunum İçin**
-
-Tarih: 2 Aralık 2026  
-Proje: ABB IRB 120 Robot Kolu ROS 2 Kontrolü  
-Öğrenci: Faruk Akpınar
+Tarih: 2 Aralık 2026
+Proje: ABB IRB 120 robot kolunun ROS 2 ile kontrolü
+Hazırlayan: Ömer Faruk Akpınar
 
 ---
 
-## **📋 ÖZET: Ne Yaptık?**
+## Özet: ne yaptık?
 
-### **Hedef**
-```
-ABB IRB 120 robotik kolunu ROS 2 framework'ü ile 
-simüle ederek kontrol etmek
-```
+### Hedef
 
-### **Başarılar**
+ABB IRB 120 robot kolunu ROS 2 ile simüle ederek kontrol etmek.
 
-✅ **Hardware Model** (URDF)
-- 6 Degree of Freedom (DOF) - 6 eklem
-- 6 joint (joint_1 ... joint_6)
-- Tool link (gripper mounting point)
-- Realistic mass & inertia values
+### Yapılanlar
 
-✅ **Software Stack**
+**Donanım modeli (URDF)**
+- 6 serbestlik derecesi (6 eklem: `joint_1` … `joint_6`)
+- Tutucu bağlantı noktası için bir uç bağlantısı (tool link)
+- Gerçekçi kütle ve atalet değerleri
+
+**Yazılım altyapısı**
 - ROS 2 Humble
-- Gazebo Physics Engine
-- RViz2 Visualization
-- Python-based controller
+- Gazebo fizik motoru
+- RViz2 görselleştirme
+- Python ile yazılmış kontrol düğümü
 
-✅ **Demo Motion**
-- Automated pick & place scenario
-- 6-phase motion cycle
-- Real-time joint state publishing
+**Demo hareketi**
+- Otomatik al-bırak senaryosu
+- 6 aşamalı hareket döngüsü
+- Eklem durumlarının gerçek zamanlı yayınlanması
 
 ---
 
-## **📚 ÖĞRENILEN KONULAR**
+## Öğrenilen konular
 
-### **1. Robot Modeling (URDF)**
+### 1. Robot modelleme (URDF)
 
-**Ne?** Robot'un 3D yapısını XML'de tanımlama
+**Nedir?** Robotun 3B yapısının XML ile tanımlanması.
 
 **Dosya:** `urdf/abb_irb120.urdf`
 
 **İçerik:**
-```
-- 6 Link (çubuklar)
-- 6 Joint (eklemler)
-- Tool Link (gripper ekleme noktası)
-- Masses & Inertia (fiziksel özellikler)
-```
+- 6 bağlantı (link)
+- 6 eklem (joint)
+- Uç bağlantısı (tutucu bağlantı noktası)
+- Kütle ve atalet (fiziksel özellikler)
 
-**Öğrenilen:**
-- Link = Rigid body (hareket eden parça)
-- Joint = Connection (iki link arasındaki bağlantı)
-- Revolute joint = Dönme hareketi (motors gibi)
-- Origin = Position & orientation
+**Öğrendiklerim:**
+- Link: rijit cisim (hareket eden parça)
+- Joint: iki link arasındaki bağlantı
+- Revolute joint: dönme hareketi yapan eklem (motorlu eklemler gibi)
+- Origin: konum ve yönelim
 
 ---
 
-### **2. ROS 2 Framework**
+### 2. ROS 2
 
-**Ne?** Robotları programlamak için middleware
+**Nedir?** Robot programlamak için kullanılan ara katman yazılımı (middleware).
 
-**Paketler:**
-- `robot_state_publisher` - Robot durumunu yayınla
-- `joint_state_publisher_gui` - GUI ile manual kontrol
-- `gazebo_ros` - Gazebo entegrasyonu
+**Kullanılan paketler:**
+- `robot_state_publisher`: robotun durumunu yayınlar
+- `joint_state_publisher_gui`: arayüzden elle eklem kontrolü
+- `gazebo_ros`: Gazebo entegrasyonu
 
-**Öğrenilen:**
-- ROS 2 nodes (independent programs)
-- Topics (publish/subscribe messaging)
-- Launch files (multiple nodes başlatma)
-
----
-
-### **3. Gazebo Physics Simulation**
-
-**Ne?** Gerçek motor ve sensörleri simüle etme
-
-**Öğrenilen:**
-- Object gravity & collisions
-- Joint friction simulation
-- Real-time physics (1000 Hz)
-- Safe testing without hardware
+**Öğrendiklerim:**
+- Düğümler (node): bağımsız çalışan programlar
+- Konular (topic): yayınla/abone ol (publish/subscribe) mesajlaşması
+- Launch dosyaları: birden fazla düğümü birlikte başlatma
 
 ---
 
-### **4. Motion Planning**
+### 3. Gazebo fizik simülasyonu
 
-**Ne?** Robot'u A noktasından B noktasına güvenli şekilde götürme
+**Nedir?** Motorların, sensörlerin ve fiziksel ortamın simülasyonu.
 
-**Scenario:** Pick & Place
-```
-Step 1: HOME        → Kollar dinlenme pozisyonunda
-Step 2: REACH FWD   → Hedefin yanına git
-Step 3: REACH DOWN  → Objenin üstüne al
-Step 4: GRASP       → Gripper kapat
-Step 5: LIFT        → Obje kaldır
-Step 6: RETURN      → Eve dön
-```
+**Öğrendiklerim:**
+- Yerçekimi ve çarpışmalar
+- Eklem sürtünmesinin simülasyonu
+- Gerçek zamanlı fizik (1000 Hz)
+- Donanım olmadan güvenli test
 
 ---
 
-## **🔧 TEKNİK DETAYLAR**
+### 4. Hareket planlama
 
-### **DH Parameters (Denavit-Hartenberg)**
+**Nedir?** Robotu A noktasından B noktasına güvenli şekilde götürmek.
 
-Robotun kinematiksi 4 parametre ile tanımlanır:
+**Senaryo:** al-bırak
+```
+Adım 1: HOME        → kol başlangıç konumunda
+Adım 2: REACH FWD   → hedefin yanına gitme
+Adım 3: REACH DOWN  → nesnenin üzerine inme
+Adım 4: GRASP       → tutucuyu kapatma
+Adım 5: LIFT        → nesneyi kaldırma
+Adım 6: RETURN      → başlangıca dönme
+```
+
+Bu projede hareketler önceden tanımlı eklem açılarıyla yapılıyor; gerçek bir planlayıcı (MoveIt 2) sonraki adım.
+
+---
+
+## Teknik ayrıntılar
+
+### DH parametreleri (Denavit-Hartenberg)
+
+Robotun kinematiği her eklem için 4 parametreyle tanımlanır:
 
 ```
-a    = Link length (mm)
-d    = Link offset (mm)
-α    = Link twist angle (degrees)
-θ    = Joint angle (degrees)
+a = bağlantı uzunluğu (mm)
+d = bağlantı kaçıklığı (mm)
+α = bağlantı burulma açısı (derece)
+θ = eklem açısı (derece)
 ```
 
 **ABB IRB 120 için:**
 ```
-Joint 1: a=0,   d=0,     α=90°,   θ=±180°
-Joint 2: a=270, d=0,     α=0°,    θ=±90°
-Joint 3: a=70,  d=0,     α=90°,   θ=±120°
+Eklem 1: a=0,   d=0, α=90°, θ=±180°
+Eklem 2: a=270, d=0, α=0°,  θ=±90°
+Eklem 3: a=70,  d=0, α=90°, θ=±120°
 ...
 ```
 
 ---
 
-### **Forward Kinematics (FK)**
+### İleri kinematik (FK)
 
-**Soruda:** Joint açıları verili → End effector konumu?
+**Soru:** Eklem açıları biliniyorsa uç işlevcinin konumu nedir?
 
 ```
-Input:  [θ1, θ2, θ3, θ4, θ5, θ6]
-         ↓ (FK calculation)
-Output: [x, y, z, roll, pitch, yaw]
+Girdi:  [θ1, θ2, θ3, θ4, θ5, θ6]
+         ↓ (FK hesabı)
+Çıktı:  [x, y, z, roll, pitch, yaw]
 ```
 
 **Formül:**
@@ -145,187 +140,157 @@ T = T1(θ1) × T2(θ2) × T3(θ3) × ... × T6(θ6)
 
 ---
 
-### **Inverse Kinematics (IK)**
+### Ters kinematik (IK)
 
-**Soruda:** End effector konumu verili → Joint açıları?
+**Soru:** Uç işlevcinin konumu biliniyorsa eklem açıları nedir?
 
 ```
-Input:  [x, y, z, roll, pitch, yaw]
-         ↓ (IK solver)
-Output: [θ1, θ2, θ3, θ4, θ5, θ6]
+Girdi:  [x, y, z, roll, pitch, yaw]
+         ↓ (IK çözücü)
+Çıktı:  [θ1, θ2, θ3, θ4, θ5, θ6]
 ```
 
-**Çözümleme yöntemleri:**
-- Analytical (matematik formülleri)
-- Numerical (iterative - MoveIt kullanır)
+**Çözüm yöntemleri:**
+- Analitik (kapalı form matematiksel çözüm)
+- Sayısal (yinelemeli; MoveIt bu yöntemi kullanır)
 
 ---
 
-## **💻 KOD YAPISI**
+## Kod yapısı
 
-### **Package: `abb_irb120_moveit`**
+### Paket: `abb_irb120_moveit`
 
 ```
 abb_irb120_moveit/
 ├─ launch/
 │  └─ gazebo.launch.py
-│     └─ 5 ROS 2 node'u başlat:
-│        1. Gazebo server (physics)
-│        2. spawn_entity (robot'u gazebo'ya ekle)
-│        3. robot_state_publisher (durumu yayınla)
+│     └─ 5 ROS 2 düğümünü başlatır:
+│        1. Gazebo sunucusu (fizik)
+│        2. spawn_entity (robotu Gazebo'ya ekler)
+│        3. robot_state_publisher (durumu yayınlar)
 │        4. rviz2 (görselleştirme)
-│        5. joint_state_publisher_gui (kontrol)
+│        5. joint_state_publisher_gui (elle kontrol)
 │
 └─ abb_irb120_moveit/
    └─ robot_controller.py
-      └─ 6 motion phase'i döngüsüyle çalıştır
+      └─ 6 hareket aşamasını döngü halinde çalıştırır
 ```
 
 ---
 
-## **🚀 ÇALIŞMA AKIŞI**
+## Çalıştırma akışı
 
-### **Terminal 1: Simulation Environment**
+### Terminal 1: simülasyon ortamı
 ```bash
 ros2 launch abb_irb120_moveit gazebo.launch.py
 ```
-**Neler açılır?**
-- Gazebo (3D engine)
-- RViz2 (visualization)
-- Joint sliders (manual control)
+Açılanlar:
+- Gazebo (3B motor)
+- RViz2 (görselleştirme)
+- Eklem kaydırıcıları (elle kontrol)
 
----
-
-### **Terminal 2: Motion Controller**
+### Terminal 2: hareket kontrolcüsü
 ```bash
 ros2 run abb_irb120_moveit robot_controller
 ```
-**Neler yapılır?**
-- Pick & place scenario loop
-- Joint commands publish
-- Real-time motion tracking
+Yaptıkları:
+- Al-bırak senaryosunu döngüde çalıştırır
+- Eklem komutlarını yayınlar
+- Hareketi gerçek zamanlı izler
 
 ---
 
-## **📊 ÖĞRENME ÇIKTILARI**
-
-**Bu projede öğrenilen:**
+## Öğrenme çıktıları
 
 | Konu | Seviye | Öğrenilen |
 |------|--------|-----------|
-| **Robot Modeling** | Beginner → Intermediate | URDF, link/joint structure |
-| **ROS 2** | Beginner | Nodes, topics, launch files |
-| **Simulation** | Beginner | Gazebo basics, physics |
-| **Kinematics** | Intermediate | Forward & inverse kinematics concepts |
-| **Motion Planning** | Beginner | Path planning, collision checking |
-| **Python** | Intermediate | ROS 2 nodes, pub/sub patterns |
+| **Robot modelleme** | Başlangıç → Orta | URDF, link/joint yapısı |
+| **ROS 2** | Başlangıç | Düğümler, konular, launch dosyaları |
+| **Simülasyon** | Başlangıç | Gazebo temelleri, fizik |
+| **Kinematik** | Orta | İleri ve ters kinematik kavramları |
+| **Hareket planlama** | Başlangıç | Yol planlama ve çarpışma denetimi kavramları |
+| **Python** | Orta | ROS 2 düğümleri, yayınla/abone ol yapısı |
 
 ---
 
-## **🎯 SONRA NE YAPILABILIR?**
+## Sonraki adımlar
 
-### **Phase 2: Gripper Integration**
-```
-- Gripper model (URDF)
-- Force feedback sensors
-- Grasp simulation
-```
+### Tutucu entegrasyonu
+- Tutucu modeli (URDF)
+- Kuvvet geri besleme sensörleri
+- Kavrama simülasyonu
 
-### **Phase 3: MoveIt 2 Integration**
-```
-- Inverse kinematics solver
-- Motion planning
-- Collision detection
-```
+### MoveIt 2 entegrasyonu
+- Ters kinematik çözücü
+- Hareket planlama
+- Çarpışma denetimi
 
-### **Phase 4: Real Hardware**
-```
-- ABB controller communication
-- RAPID programming
-- Real joint control
-```
+### Gerçek donanım
+- ABB kontrolcüsüyle haberleşme
+- RAPID programlama
+- Gerçek eklem kontrolü
 
-### **Phase 5: Drone Docking System**
-```
-- Vision system (drone detection)
-- Automated catching
-- Dock mechanism
-- Charging integration
-```
+### İHA kenetlenme sistemi
+- Görüntü işleme ile İHA algılama
+- Otomatik yakalama
+- Kenetlenme mekanizması
+- Şarj entegrasyonu
 
 ---
 
-## **📁 DOSYA YAPISI**
+## Dosya yapısı
 
 ```
 ~/abb_irb120_ros2/
 ├─ urdf/
-│  └─ abb_irb120.urdf          (Robot model - 6 DOF)
+│  └─ abb_irb120.urdf          (robot modeli, 6 eksen)
 ├─ abb_irb120_moveit/
 │  ├─ launch/
-│  │  └─ gazebo.launch.py      (Gazebo + RViz başlat)
+│  │  └─ gazebo.launch.py      (Gazebo + RViz2'yi başlatır)
 │  ├─ abb_irb120_moveit/
-│  │  └─ robot_controller.py   (Motion controller)
+│  │  └─ robot_controller.py   (hareket kontrolcüsü)
 │  ├─ package.xml
 │  └─ setup.py
-├─ LEARNING_GUIDE.md           (Bu dosya)
-└─ README.md                   (Quick start)
+├─ LEARNING_GUIDE.md           (bu dosya)
+└─ README.md                   (hızlı başlangıç)
 ```
 
 ---
 
-## **✅ BAŞARI KRİTERLERİ**
+## Tamamlanan adımlar
 
 - [x] URDF modeli oluşturuldu
-- [x] ROS 2 package hazırlandı
+- [x] ROS 2 paketi hazırlandı
 - [x] Gazebo simülasyonu çalıştırıldı
-- [x] Otomatik motion demo hazırlandı
-- [x] RViz2 görselleştirmesi başarılı
-- [x] Terminal'de çalışması kanıtlandı
+- [x] Otomatik hareket demosu hazırlandı
+- [x] RViz2 görselleştirmesi çalıştı
+- [x] Terminalde çalıştığı doğrulandı
 
 ---
 
-## **📸 DEMO VIDEOsu İÇİN**
+## Bu projeyle kazandıklarım
 
-```bash
-# Gazebo'da robot hareketi kaydedilip hocaya gösterilebilir
-# veya terminal output'u screenshot'ı
-```
-
----
-
-## **🎓 ÖĞRETİM AMAÇLARI**
-
-Bu proje sayesinde:
-1. ✅ Robotik sistemlerin nasıl modelleneceğini öğrendim
-2. ✅ ROS 2 framework'ünü kullanmayı öğrendim
-3. ✅ Fizik simülasyonu ve motion planning konseptlerini anladım
-4. ✅ Python ile ROS 2 node yazabiliyorum
-5. ✅ Gazebo ve RViz2 ile çalışabiliyorum
+1. Robotik sistemlerin nasıl modelleneceğini öğrendim.
+2. ROS 2 kullanmayı öğrendim.
+3. Fizik simülasyonu ve hareket planlama kavramlarını anladım.
+4. Python ile ROS 2 düğümü yazabiliyorum.
+5. Gazebo ve RViz2 ile çalışabiliyorum.
 
 ---
 
-## **📝 KAYNAKLAR**
+## Sunum için içerik
 
-- ROS 2 Documentation: https://docs.ros.org/
-- Gazebo Tutorial: https://gazebosim.org/
-- URDF Tutorial: http://wiki.ros.org/urdf/Tutorials
-- MoveIt 2 Guide: https://moveit.ros.org/
-
----
-
-**Hocaya Sunacak Şey:**
-
-```
-1. LEARNING_GUIDE.md (Bu rehber)
-2. GitHub Repository Link
-3. Live Demo (Terminal + Gazebo)
-4. URDF dosyası + İçeriği
-5. robot_controller.py kodu
-```
+1. LEARNING_GUIDE.md (bu rehber)
+2. GitHub deposu bağlantısı
+3. Canlı demo (terminal + Gazebo); robotun hareketi ekran kaydıyla da gösterilebilir
+4. URDF dosyası ve içeriği
+5. `robot_controller.py` kodu
 
 ---
 
-**Tamamlandı!** ✅
+## Kaynaklar
 
-Faruk Akpınar - 2 Aralık 2026
+- ROS 2 Dokümantasyonu: https://docs.ros.org/
+- Gazebo: https://gazebosim.org/
+- URDF Eğitimi: http://wiki.ros.org/urdf/Tutorials
+- MoveIt 2: https://moveit.ros.org/

@@ -1,41 +1,41 @@
-# ABB IRB 120 Robotik Kol - ROS 2 Kontrolü
+# ABB IRB 120 Robot Kolu · ROS 2 + Gazebo
 
-**🤖 6-DOF Industrial Robot Arm** | **📚 Öğrenme Projesi** | **🎓 TEKNOFEST**
-
----
-
-## 🎯 Proje Amacı
-
-ABB IRB 120 robotik kolunu **ROS 2 framework'ü** kullanarak:
-- ✅ 3D model (URDF) oluşturmak
-- ✅ Gazebo'da simüle etmek
-- ✅ Otomatik motion planning yapmak
-- ✅ Real-time kontrol sağlamak
+6 eksenli ABB IRB 120 endüstriyel robot kolunun ROS 2 Humble ile modellenmesi, Gazebo'da simüle edilmesi ve Python ile yazılmış bir hareket döngüsüyle sürülmesi. ROS 2 öğrenme sürecimin ilk projesi.
 
 ---
 
-## 📂 Klasör Yapısı
+## Projenin amacı
+
+- Robot kolunun URDF modelini oluşturmak
+- Modeli Gazebo'da simüle etmek ve RViz2'de görselleştirmek
+- Eklemlere komut gönderen bir ROS 2 düğümü (node) yazmak
+- Basit bir al-bırak (pick & place) hareket senaryosunu otomatik çalıştırmak
+
+---
+
+## Klasör yapısı
 
 ```
 abb_irb120_ros2/
 ├─ urdf/
-│  └─ abb_irb120.urdf          (6-DOF robot model)
+│  └─ abb_irb120.urdf          (6 eksenli robot modeli)
 ├─ abb_irb120_moveit/
 │  ├─ launch/
-│  │  └─ gazebo.launch.py      (Gazebo + RViz başlat)
+│  │  └─ gazebo.launch.py      (Gazebo + RViz2'yi başlatır)
 │  ├─ abb_irb120_moveit/
-│  │  └─ robot_controller.py   (Motion controller)
+│  │  └─ robot_controller.py   (hareket kontrol düğümü)
 │  ├─ package.xml
 │  └─ setup.py
-├─ LEARNING_GUIDE.md           (Detaylı eğitim rehberi)
-└─ README.md                   (Bu dosya)
+├─ LEARNING_GUIDE.md           (ayrıntılı öğrenme notları)
+└─ README.md                   (bu dosya)
 ```
 
 ---
 
-## 🚀 Hızlı Başlangıç
+## Hızlı başlangıç
 
-### **Gereksinimler**
+### Gereksinimler
+
 ```bash
 # ROS 2 Humble
 source /opt/ros/humble/setup.bash
@@ -47,18 +47,16 @@ sudo apt install -y ros-humble-gazebo-ros ros-humble-rviz2
 sudo apt install -y ros-humble-joint-state-publisher-gui
 ```
 
----
+### 1. Derleme
 
-### **Adım 1: Build**
 ```bash
 cd ~/abb_irb120_ros2
 colcon build --packages-select abb_irb120_moveit
 source install/setup.bash
 ```
 
----
+### 2. Terminal 1: simülasyon ortamı
 
-### **Adım 2: Terminal 1 - Simulation Environment**
 ```bash
 source /opt/ros/humble/setup.bash
 source ~/abb_irb120_ros2/install/setup.bash
@@ -66,14 +64,13 @@ source ~/abb_irb120_ros2/install/setup.bash
 ros2 launch abb_irb120_moveit gazebo.launch.py
 ```
 
-**Görülmesi gereken:**
-- Gazebo window (3D simulation)
-- RViz2 (visualization)
-- Joint sliders (manual control)
+Açılması gerekenler:
+- Gazebo penceresi (3B simülasyon)
+- RViz2 (görselleştirme)
+- Eklem kaydırıcıları (elle kontrol)
 
----
+### 3. Terminal 2: hareket kontrolcüsü
 
-### **Adım 3: Terminal 2 - Motion Controller**
 ```bash
 source /opt/ros/humble/setup.bash
 source ~/abb_irb120_ros2/install/setup.bash
@@ -81,7 +78,8 @@ source ~/abb_irb120_ros2/install/setup.bash
 ros2 run abb_irb120_moveit robot_controller
 ```
 
-**Çıktı:**
+Beklenen çıktı:
+
 ```
 [INFO] ABB IRB 120 Robot Controller Started ✓
 [INFO] Motion: HOME POSITION
@@ -94,152 +92,105 @@ ros2 run abb_irb120_moveit robot_controller
 
 ---
 
-## 🎓 Öğrenme Çıktıları
-
-Bu projeden öğrenilen:
+## Öğrenme çıktıları
 
 | Konu | Seviye |
 |------|--------|
-| Robot Modeling (URDF) | Beginner → Intermediate |
-| ROS 2 Framework | Beginner |
-| Gazebo Simulation | Beginner |
-| Kinematics | Intermediate |
-| Motion Planning | Beginner |
-| Python + ROS 2 | Intermediate |
+| Robot modelleme (URDF) | Başlangıç → Orta |
+| ROS 2 temelleri | Başlangıç |
+| Gazebo simülasyonu | Başlangıç |
+| Kinematik | Orta |
+| Hareket planlama (kavramsal) | Başlangıç |
+| Python + ROS 2 | Orta |
+
+Ayrıntılar için: **[LEARNING_GUIDE.md](LEARNING_GUIDE.md)** (teknik ayrıntılar, DH parametreleri, kinematik, kod yapısı, sonraki adımlar).
 
 ---
 
-## 📚 Detaylı Rehber
+## Teknik ayrıntılar
 
-Daha fazla bilgi için: **[LEARNING_GUIDE.md](LEARNING_GUIDE.md)**
-
-Içerik:
-- Hocaya sunum
-- Teknik detaylar
-- DH parametreleri
-- Kinematics açıklaması
-- Kod yapısı
-- Sonraki aşamalar
-
----
-
-## 🔧 Technical Details
-
-### **Robot Specification**
+### Robot özellikleri
 
 | Parametre | Değer |
 |-----------|-------|
-| DOF | 6 (6 joint) |
-| Reach | 1.3 m |
-| Payload | 5 kg |
-| Joint Type | Revolute |
-| Base Type | Fixed |
+| Serbestlik derecesi | 6 (6 döner eklem) |
+| Erişim | 0,58 m (üretici değeri) |
+| Taşıma kapasitesi | 3 kg (üretici değeri) |
+| Eklem tipi | Döner (revolute) |
+| Taban | Sabit |
 
-### **Joint Limits**
+### Modeldeki eklem sınırları
 
-```
-Joint 1: ±180° (Z-axis rotation)
-Joint 2: ±90°  (Shoulder)
-Joint 3: ±120° (Elbow)
-Joint 4: ±180° (Wrist roll)
-Joint 5: ±110° (Wrist pitch)
-Joint 6: ±180° (Tool rotation)
-```
-
----
-
-## 🎬 Demo Motion
-
-Otomatik pick & place senaryo:
+URDF'de kullanılan, basitleştirilmiş sınırlar:
 
 ```
-1. HOME POSITION (0s)       → Normal durumu
-2. REACH FORWARD (2s)       → İleri uzanma
-3. REACH DOWN (4s)          → Aşağı inme
-4. GRASP (6s)               → Gripper kapat
-5. LIFT (8s)                → Objeyi kaldır
-6. RETURN HOME (10s)        → Geri dön
-↻ Tekrar (12s)
+Eklem 1: ±180° (Z ekseni etrafında dönme)
+Eklem 2: ±90°  (omuz)
+Eklem 3: ±120° (dirsek)
+Eklem 4: ±180° (bilek dönmesi)
+Eklem 5: ±110° (bilek eğimi)
+Eklem 6: ±180° (uç işlevci dönmesi)
 ```
 
 ---
 
-## 🛠️ Troubleshooting
+## Demo hareketi
 
-### "gazebo not found"
+Otomatik al-bırak senaryosu:
+
+```
+1. HOME POSITION (0 s)   → başlangıç konumu
+2. REACH FORWARD (2 s)   → ileri uzanma
+3. REACH DOWN    (4 s)   → aşağı inme
+4. GRASP         (6 s)   → tutucuyu kapatma
+5. LIFT          (8 s)   → nesneyi kaldırma
+6. RETURN HOME   (10 s)  → başlangıca dönme
+↻ Tekrar (12 s)
+```
+
+---
+
+## Sorun giderme
+
+**"gazebo not found"**
 ```bash
 sudo apt install -y gazebo ros-humble-gazebo-ros
 ```
 
-### "URDF parsing error"
+**"URDF parsing error"**
 ```bash
-# URDF validate et
+# URDF dosyasını doğrula
 check_urdf ~/abb_irb120_ros2/urdf/abb_irb120.urdf
 ```
 
-### "ROS 2 node not found"
+**"ROS 2 node not found"**
 ```bash
 source ~/abb_irb120_ros2/install/setup.bash
 ```
 
 ---
 
-## 📸 Screenshots
+## Sonraki adımlar
 
-```
-Terminal output + Gazebo simulation + RViz2 visualization
-```
-
----
-
-## 🎯 Sonraki Aşamalar
-
-### **Phase 2: MoveIt 2 Integration**
-- Inverse kinematics
-- Motion planning
-- Collision detection
-
-### **Phase 3: Gripper Control**
-- Gripper modeling
-- Force feedback
-- Grasp simulation
-
-### **Phase 4: Real Hardware**
-- ABB controller integration
-- RAPID programming
-- Real joint control
-
-### **Phase 5: Drone Docking System**
-- Vision system
-- Autonomous drone catching
-- Charge management
+- **MoveIt 2 entegrasyonu:** ters kinematik, hareket planlama, çarpışma denetimi
+- **Tutucu (gripper) kontrolü:** tutucu modeli, kuvvet geri beslemesi, kavrama simülasyonu
+- **Gerçek donanım:** ABB kontrolcüsüyle haberleşme, RAPID programlama
+- **İHA kenetlenme sistemi:** görüntü işleme ile İHA algılama, otomatik yakalama ve şarj
 
 ---
 
-## 👨‍💻 Yazar
+## Yazar
 
-**Faruk Akpınar**
-- TEKNOFEST İleri Otonom Sistemler
-- İKA + ABB IRB 120 Projesi
-- 2 Aralık 2026
+**Ömer Faruk Akpınar** · Gaziantep Üniversitesi, Uçak Mühendisliği
+TEKNOFEST İleri Otonom Sistemler kapsamında İKA + robot kolu çalışması · Aralık 2026
 
----
+## Kaynaklar
 
-## 📖 Kaynaklar
-
-- [ROS 2 Documentation](https://docs.ros.org/)
-- [Gazebo Tutorials](https://gazebosim.org/)
-- [URDF Tutorial](http://wiki.ros.org/urdf/Tutorials)
+- [ROS 2 Dokümantasyonu](https://docs.ros.org/)
+- [Gazebo](https://gazebosim.org/)
+- [URDF Eğitimi](http://wiki.ros.org/urdf/Tutorials)
 - [MoveIt 2](https://moveit.ros.org/)
 
----
+## Lisans
 
-## 📝 Lisans
-
-MIT License - Eğitim amaçlı kullanılabilir
-
----
-
-**Son Güncelleme:** 2 Aralık 2026
-
-✅ **Robot kolu ROS 2'de tamamen kontrol ediliyor!**
+MIT Lisansı · eğitim amaçlı kullanılabilir.
