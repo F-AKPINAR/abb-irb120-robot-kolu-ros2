@@ -241,7 +241,7 @@ Yaptıkları:
 ## Dosya yapısı
 
 ```
-~/abb_irb120_ros2/
+~/abb-irb120-robot-kolu-ros2/
 ├─ urdf/
 │  └─ abb_irb120.urdf          (robot modeli, 6 eksen)
 ├─ abb_irb120_moveit/

@@ -16,7 +16,7 @@
 ## Klasör yapısı
 
 ```
-abb_irb120_ros2/
+abb-irb120-robot-kolu-ros2/
 ├─ urdf/
 │  └─ abb_irb120.urdf          (6 eksenli robot modeli)
 ├─ abb_irb120_moveit/
@@ -50,7 +50,8 @@ sudo apt install -y ros-humble-joint-state-publisher-gui
 ### 1. Derleme
 
 ```bash
-cd ~/abb_irb120_ros2
+git clone https://github.com/F-AKPINAR/abb-irb120-robot-kolu-ros2.git ~/abb-irb120-robot-kolu-ros2
+cd ~/abb-irb120-robot-kolu-ros2
 colcon build --packages-select abb_irb120_moveit
 source install/setup.bash
 ```
@@ -59,7 +60,7 @@ source install/setup.bash
 
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/abb_irb120_ros2/install/setup.bash
+source ~/abb-irb120-robot-kolu-ros2/install/setup.bash
 
 ros2 launch abb_irb120_moveit gazebo.launch.py
 ```
@@ -73,7 +74,7 @@ Açılması gerekenler:
 
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/abb_irb120_ros2/install/setup.bash
+source ~/abb-irb120-robot-kolu-ros2/install/setup.bash
 
 ros2 run abb_irb120_moveit robot_controller
 ```
@@ -160,12 +161,12 @@ sudo apt install -y gazebo ros-humble-gazebo-ros
 **"URDF parsing error"**
 ```bash
 # URDF dosyasını doğrula
-check_urdf ~/abb_irb120_ros2/urdf/abb_irb120.urdf
+check_urdf ~/abb-irb120-robot-kolu-ros2/urdf/abb_irb120.urdf
 ```
 
 **"ROS 2 node not found"**
 ```bash
-source ~/abb_irb120_ros2/install/setup.bash
+source ~/abb-irb120-robot-kolu-ros2/install/setup.bash
 ```
 
 ---
